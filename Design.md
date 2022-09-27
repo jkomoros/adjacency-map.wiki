@@ -37,27 +37,41 @@ The format of the toplevel JSON is like:
 {
   types: {
     'engineering': {
-      'core:r': 255
+      value: {
+        a : '+',
+        left: { parent: true},
+        right: { constant: 'weight'}
+      },
+      //Edges of this type that don't explicitly define a weight will get this default.
+      weight: 1.0  
     }
   },
+  //Root is the starter values for each edge type for the special root node, ref of ''.
   root: {
     //One for each key in types, where omitted keys default to 0.
     'engineering' : 1.0,
   }
   nodes: {
+    'a': {
+      description: 'Node a',
+      //Not having any values implies that it has implicit edges, one of each, to root node.
+      values: []
+    },
     'b': {
       description: 'A description for node a',
       values: [
         {
           type: 'engineering',
           ref: 'a',
-          weight: 4,
+          weight: 1.0,
         }
       ]
     }
   },
   overrides: {
-
+    'a': {
+      'engineering': 5.0,
+    }
   }
 }
 ```
