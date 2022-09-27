@@ -75,3 +75,5 @@ The format of the toplevel JSON is like:
   }
 }
 ```
+
+There is also a notion of overrides, which sets a given node's final computed value for a given edge type to a specific value. These can be applied after the data is loaded, which means that the nodes have to maintain a dirty flag, a setDirty(), and when they have an override set on them in a way that raises a previously lowered dirty flag high, call all of their descednants setDirty(), too, letting them all know they have to recalculate.
